@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Development Course – College of the Immaculate Conception</title>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══ PARTICLE CANVAS ══ -->
+<canvas id="particles"></canvas>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar">
+    <div class="nav-left">
+      <div class="nav-emblem">
+        <img src="CIC_LOGO.png" alt="CIC Logo">
+      </div>
+      <span class="nav-text">College of the Immaculate Conception</span>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+<div class="page-bg">
+<div class="page-wrapper">
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="home">
+    <h1 class="hero-fade hero-d1">
+      <span class="typing-text" id="typingText"></span><span class="cursor">|</span>
+    </h1>
+    <p class="hero-fade hero-d2">Learn how to design, develop, and publish your own games using industry standard tools like Unity and Unreal Engine.</p>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar hero-fade hero-d2">
+      <div class="stat-item">
+        <span class="stat-num" data-target="500">0</span><span class="stat-suffix">+</span>
+        <span class="stat-label">Students</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="6">0</span>
+        <span class="stat-label">Modules</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="49" data-decimal="true">0</span>
+        <span class="stat-label">Rating ⭐</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="100">0</span><span class="stat-suffix">%</span>
+        <span class="stat-label">Free</span>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-wrap hero-fade hero-d2">
+      <span class="countdown-label">🔥 Enrollment closes in:</span>
+      <div class="countdown-timer">
+        <div class="cd-block"><span id="cd-days">00</span><small>Days</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span id="cd-hours">00</span><small>Hours</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span id="cd-mins">00</span><small>Mins</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span id="cd-secs">00</span><small>Secs</small></div>
+      </div>
+    </div>
+
+    <div class="btn-row hero-fade hero-d3">
+      <button class="btn btn-solid" id="enrollBtn">Enroll Now</button>
+      <a href="#curriculum" class="btn btn-silver">View Curriculum</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ WHY JOIN ══ -->
+  <section class="why-section" id="why">
+    <h2 class="section-heading reveal">Why Join This Course?</h2>
+    <div class="why-grid">
+      <div class="why-card reveal stagger-1">
+        <div class="card-top">
+          <div class="card-icon-wrap"><span>🖥️</span></div>
+          <h3>Learn Programming</h3>
+        </div>
+        <p>Master C#, C++, and core game development concepts step-by-step with hands-on coding exercises.</p>
+      </div>
+      <div class="why-card reveal stagger-2">
+        <div class="card-top">
+          <div class="card-icon-wrap"><span>🎮</span></div>
+          <h3>Build Real Games</h3>
+        </div>
+        <p>Create 2D and 3D games while learning physics, AI systems and interactive gameplay mechanics.</p>
+      </div>
+      <div class="why-card reveal stagger-3">
+        <div class="card-top">
+          <div class="card-icon-wrap"><span>🏆</span></div>
+          <h3>Career Ready</h3>
+        </div>
+        <p>Build your portfolio, prepare for interviews, and publish your own playable game projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ INSTRUCTOR ══ -->
+  <section class="instructor-section reveal" id="instructor">
+    <h2 class="section-heading">Meet Your Instructor</h2>
+    <div class="instructor-card">
+      <div class="instructor-avatar">👨‍💻</div>
+      <div class="instructor-info">
+        <h3>Prof. Juan dela Cruz</h3>
+        <span class="instructor-title">Senior Game Developer & Educator</span>
+        <p>With over 10 years of experience in the game industry, Prof. dela Cruz has shipped titles for mobile, PC, and console. He is passionate about teaching the next generation of Filipino game developers through hands-on, project-based learning.</p>
+        <div class="instructor-tags">
+          <span class="tag">Unity</span>
+          <span class="tag">Unreal Engine</span>
+          <span class="tag">C#</span>
+          <span class="tag">Game Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ CURRICULUM ══ -->
+  <section class="curriculum-section" id="curriculum">
+    <h2 class="section-heading reveal">Course Curriculum</h2>
+    <p class="curriculum-sub reveal">Click each module to mark your progress</p>
+    <div class="progress-bar-wrap reveal">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">0 / 6 completed</span>
+    </div>
+    <ul class="curriculum-list">
+      <li class="c-item reveal stagger-4" data-index="0">
+        <span class="c-icon">🎮</span>
+        <span class="c-text">Game Development Fundamentals</span>
+        <span class="c-check">✓</span>
+      </li>
+      <li class="c-item reveal stagger-5" data-index="1">
+        <span class="c-icon">🎮</span>
+        <span class="c-text">Unity &amp; Unreal Engine Basics</span>
+        <span class="c-check">✓</span>
+      </li>
+      <li class="c-item reveal stagger-6" data-index="2">
+        <span class="c-icon">🎮</span>
+        <span class="c-text">2D and 3D Game Mechanics</span>
+        <span class="c-check">✓</span>
+      </li>
+      <li class="c-item reveal stagger-7" data-index="3">
+        <span class="c-icon">🎮</span>
+        <span class="c-text">Multiplayer and Networking Basics</span>
+        <span class="c-check">✓</span>
+      </li>
+      <li class="c-item reveal stagger-8" data-index="4">
+        <span class="c-icon">🎮</span>
+        <span class="c-text">Game UI/UX Design</span>
+        <span class="c-check">✓</span>
+      </li>
+      <li class="c-item reveal stagger-9" data-index="5">
+        <span class="c-icon">🎮</span>
+        <span class="c-text">Publishing and Monetization Strategies</span>
+        <span class="c-check">✓</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="testimonials-section" id="testimonials">
+    <h2 class="section-heading reveal">What Students Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal stagger-1">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"This course completely changed my life. I went from zero coding knowledge to publishing my first mobile game in just 3 months!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧑</div>
+          <div>
+            <strong>Marco Reyes</strong>
+            <span>BS Computer Science, 3rd Year</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal stagger-2">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Prof. dela Cruz explains everything so clearly. The hands-on projects made learning Unity actually fun and not scary at all."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <strong>Angela Santos</strong>
+            <span>BS Information Technology, 2nd Year</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal stagger-3">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Best elective I've taken in CIC. I now have 2 games in my portfolio and already got a freelance client from it!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧑</div>
+          <div>
+            <strong>Luis Mendoza</strong>
+            <span>BS Computer Science, 4th Year</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ FAQ ══ -->
+  <section class="faq-section" id="faq">
+    <h2 class="section-heading reveal">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Do I need prior programming experience?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+          <p>No! This course starts from the very basics. Whether you're a complete beginner or have some coding background, you'll find the pace comfortable and the material easy to follow.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          What laptop or PC specs do I need?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+          <p>You'll need at least 8GB RAM, a quad-core processor, and a dedicated GPU (GTX 1050 or equivalent). Unity and Unreal Engine can be demanding, so 16GB RAM is recommended for smoother performance.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          How long is the course?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+          <p>The course runs for one full semester — approximately 18 weeks. Each module is covered over 2–3 weeks, with project submissions at the end of each module.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Will I get a certificate?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! Students who complete all 6 modules and submit their final game project will receive an official Certificate of Completion from the College of the Immaculate Conception.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Is this course free?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, this course is offered as part of the regular CIC curriculum. Enrolled students get full access to all materials, project resources, and instructor support at no extra cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="cta-section reveal" id="enroll">
+    <h2>Start Building Your Dream Game Today</h2>
+    <p>Turn your passion for gaming into real development skills and opportunities.</p>
+    <button class="btn-cta" id="ctaEnrollBtn">GET STARTED</button>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    © 2026 College of the Immaculate Conception. All Rights Reserved.
+  </footer>
+
+</div>
+</div>
+
+<!-- ══ ENROLLMENT MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-icon">🎮</div>
+    <h2>Enroll in the Course</h2>
+    <p>Fill in your details and we'll get back to you!</p>
+    <div class="modal-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="inputName" placeholder="e.g. Juan dela Cruz">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="inputEmail" placeholder="e.g. juan@cic.edu.ph">
+      </div>
+      <div class="form-group">
+        <label>Year Level</label>
+        <select id="inputYear">
+          <option value="">Select year level</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+        </select>
+      </div>
+      <button class="btn-submit" id="submitBtn">Submit Enrollment</button>
+      <div class="form-success" id="formSuccess">
+        ✅ Thank you! We'll contact you soon.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCROLL TO TOP (ring) ══ -->
+<div class="scroll-top-wrap" id="scrollTopWrap">
+  <svg class="progress-ring" width="48" height="48">
+    <circle class="progress-ring-bg" cx="24" cy="24" r="20"/>
+    <circle class="progress-ring-fill" id="progressRing" cx="24" cy="24" r="20"/>
+  </svg>
+  <button id="scrollTop" aria-label="Scroll to top">⇧</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
